@@ -1,0 +1,21 @@
+{
+  "title": "End-to-End 2D Calderon Uniqueness from Weak H^1(Q_L) DtN Data in Lean 4",
+  "upload_type": "software",
+  "description": "Standalone Lean 4 (v4.36.0) + Mathlib end-to-end formalization of 2D Calderon global conductivity uniqueness (Nachman 1996 / Bukhgeim 2008) directly from non-vacuous Hilbert Sobolev weak H^1(Q_L) conormal Dirichlet-to-Neumann (DtN) pairings on the 2D square, via 2D mollification, Caccioppoli interior regularity, weak-to-exterior Cauchy data transfer, and 2D Liouville uniqueness.",
+  "creators": [
+    {
+      "name": "Niedzielski, Skyler"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "Calderon problem",
+    "2D inverse conductivity problem",
+    "Nachman",
+    "Bukhgeim",
+    "Dirichlet-to-Neumann map",
+    "Caccioppoli estimate"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "challenge_module": "Palomar.Challenge",
+  "solution_module": "Palomar.Solution",
+  "theorem_names": [
+    "Calderon2DEndToEndDtNChallenge.exists_unique_weakIsoDirichletLift2D",
+    "Calderon2DEndToEndDtNChallenge.corner_trace_dirichlet_solvable_2D",
+    "Calderon2DEndToEndDtNChallenge.liouville_2d_uniqueness",
+    "Calderon2DEndToEndDtNChallenge.calderon_2d_end_to_end_dtn_H1",
+    "Calderon2DEndToEndDtNChallenge.calderon_2d_nonvacuous_witness"
+  ],
+  "definition_names": [
+    "Calderon2DEndToEndDtNChallenge.box2C",
+    "Calderon2DEndToEndDtNChallenge.openBox2C",
+    "Calderon2DEndToEndDtNChallenge.dir2C",
+    "Calderon2DEndToEndDtNChallenge.d2C",
+    "Calderon2DEndToEndDtNChallenge.VanishesBoxBdry2",
+    "Calderon2DEndToEndDtNChallenge.jet3",
+    "Calderon2DEndToEndDtNChallenge.IsH1Jet2D",
+    "Calderon2DEndToEndDtNChallenge.H1Box2",
+    "Calderon2DEndToEndDtNChallenge.H10Box2",
+    "Calderon2DEndToEndDtNChallenge.h1IsoBilin2",
+    "Calderon2DEndToEndDtNChallenge.IsWeakH1IsoHarmonic2D",
+    "Calderon2DEndToEndDtNChallenge.HasEqualWeakH1DtN2D",
+    "Calderon2DEndToEndDtNChallenge.cornerSqTrace2D",
+    "Calderon2DEndToEndDtNChallenge.liouvillePot2D"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

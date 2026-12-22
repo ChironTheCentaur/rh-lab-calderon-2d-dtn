@@ -1,0 +1,118 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: End-to-End 2D Calderon Uniqueness from Weak H^1(Q_L) DtN Data
+  description: Standalone Lean 4 (v4.36.0) + Mathlib end-to-end formalization of global 2D Calderon conductivity
+    uniqueness directly from non-vacuous Hilbert Sobolev weak H^1(Q_L) conormal Dirichlet-to-Neumann (DtN)
+    pairings on the 2D square box2C L = (-L/2, L/2] x (-L/2, L/2], eliminating both globally C^2 Dirichlet
+    solver assumptions and black-box exterior Cauchy data assumptions. The proof constructs concrete 2D
+    Sobolev spaces H^1(box2C L) and H^1_0(box2C L), proves Lax-Milgram weak Dirichlet solvability (including
+    corner traces admitting no C^2 solution), establishes 2D mollification commutativity and the 2D interior
+    Caccioppoli estimate to transfer equal weak H^1 DtN pairings to equality of exterior Cauchy data,
+    applies Bukhgeim (2008) 2D Schrodinger uniqueness, and recovers gamma_1 = gamma_2 via 2D Liouville
+    uniqueness. Includes an explicit smooth non-constant conductivity witness.
+  authors:
+  - Skyler Niedzielski
+  license: Apache-2.0
+  responsible_maintainers:
+  - Skyler Niedzielski
+classification:
+  arxiv:
+  - math.AP
+  - math.FA
+  msc2020:
+  - 35R30
+  - 35J15
+  - 35J20
+sources:
+- title: Global uniqueness for a two-dimensional inverse boundary value problem
+  authors:
+  - Adrian I. Nachman
+  type: paper
+  location: Annals of Mathematics 143 (1996), no. 1, 71-96; doi:10.2307/2118653
+  relationship: formalizes
+  author_endorsement: n/a
+  note: Formalizes global 2D uniqueness of C^2 uniformly elliptic conductivities (with tsupport(gamma
+    - 1) subset openBox2C L) directly from equal weak H^1(box2C L) conormal DtN pairings.
+- title: Recovering a potential from Cauchy data in the two-dimensional case
+  authors:
+  - Alexander L. Bukhgeim
+  type: paper
+  location: Journal of Inverse and Ill-Posed Problems 16 (2008), no. 1, 19-33; doi:10.1515/jiip.2008.002
+  relationship: formalizes
+  author_endorsement: n/a
+  note: Uses the 2D Bukhgeim quadratic-phase CGO uniqueness engine for bounded compactly supported Schrodinger
+    potentials after transferring weak H^1 DtN equality to exterior Cauchy data via mollification and
+    Caccioppoli interior regularity.
+completeness:
+  scope: complete
+  note: All five compared theorem proofs in Palomar/Solution.lean and all supporting theorems in Calderon2DEndToEndDtN.lean
+    verify with zero sorry, zero native_decide, and strictly standard Lean axioms (propext, Classical.choice,
+    Quot.sound). Palomar/Challenge.lean contains five deliberate sorry placeholders checked against Palomar/Solution.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Opus
+    - Gemini
+    framework: Antigravity agentic Lean 4 workflow
+    tool_setup: Human-directed AI proof-engineering workflow using Lean 4.36.0 and Mathlib v4.36.0.
+    cost:
+      wall_time: not tracked
+      spend_usd: subscription-based
+      hardware: cloud Linux VM
+    prompting_notes: Built concrete 2D Sobolev spaces H^1(box2C L) and H^1_0(box2C L) with Lax-Milgram
+      weak Dirichlet solver, proved 2D mollification commutativity and interior Caccioppoli energy bounds,
+      bridged equal weak H^1 DtN pairings to Bukhgeim 2D exterior Cauchy data and Schrodinger uniqueness,
+      and proved 2D Liouville uniqueness together with an explicit smooth non-constant witness.
+  spend_usd: subscription-based
+  notes: Directed and maintained by Skyler Niedzielski using AI coding agents. Every proof is checked
+    by the Lean 4 kernel using strictly standard axioms. Supporting files under MathlibExt/ include verbatim
+    Apache-2.0 helpers from facebookresearch/atlas-lean (see NOTICE and LICENSE.atlas).
+fidelity:
+  divergences: None between Palomar.Challenge and Palomar.Solution. Formulated on the 2D coordinate square
+    box2C L = (-L/2, L/2] x (-L/2, L/2] directly in the Hilbert Sobolev space H^1(box2C L) for C^2 uniformly
+    elliptic conductivities with tsupport(gamma - 1) subset openBox2C L. General L^infty conductivities
+    (Astala-Paivarinta 2006) are outside the C^2 scope of this formalization.
+review:
+  status: self-assessed
+  reviewers:
+  - Skyler Niedzielski
+  notes: Verified from scratch under Lean 4.36.0 / Mathlib v4.36.0 with zero sorry, zero warnings, and
+    all audited declarations strictly within {propext, Classical.choice, Quot.sound}.
+alignment:
+  namespace: Calderon2DEndToEndDtNChallenge
+  statements:
+  - source: Unconditional 2D Lax-Milgram weak H^1(box2C L) Dirichlet solvability
+    lean: Calderon2DEndToEndDtNChallenge.exists_unique_weakIsoDirichletLift2D
+    module: Palomar.Solution
+    status: proved
+    note: Bridges H^1(box2C L) weak Dirichlet lifting to Calderon2DEndToEndDtN.weakIsoDirichletLift2D.
+  - source: 2D corner-trace weak H^1(box2C L) Dirichlet solvability
+    lean: Calderon2DEndToEndDtNChallenge.corner_trace_dirichlet_solvable_2D
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to Calderon2DEndToEndDtN.corner_trace_dirichlet_solvable_2D via exists_unique_weakIsoDirichletLift2D.
+  - source: 2D Liouville uniqueness (q_{gamma_1} = q_{gamma_2} implies gamma_1 = gamma_2)
+    lean: Calderon2DEndToEndDtNChallenge.liouville_2d_uniqueness
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to Calderon2DEndToEndDtN.liouville_2d_uniqueness.
+  - source: End-to-end 2D Calderon global conductivity uniqueness directly from weak H^1(box2C L) DtN
+      equality
+    lean: Calderon2DEndToEndDtNChallenge.calderon_2d_end_to_end_dtn_H1
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to Calderon2DEndToEndDtN.calderon_2d_end_to_end_dtn_H1.
+  - source: Explicit smooth non-constant 2D conductivity witness and corner-trace solvability on box2C
+      1
+    lean: Calderon2DEndToEndDtNChallenge.calderon_2d_nonvacuous_witness
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to Calderon2DEndToEndDtN.calderon_2d_nonvacuous_witness.
+acknowledgements: Built on Lean 4 (v4.36.0) and Mathlib (v4.36.0); includes verbatim upstream Apache-2.0
+  helper modules from facebookresearch/atlas-lean (see NOTICE and LICENSE.atlas).
+related_formalizations: []
